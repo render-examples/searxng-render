@@ -1,0 +1,27 @@
+# SearXNG settings for Render. Anything not set here uses upstream's defaults:
+# https://docs.searxng.org/admin/settings/
+#
+# Set by environment variables in render.yaml:
+#   server.secret_key  <- SEARXNG_SECRET
+#   valkey.url         <- SEARXNG_VALKEY_URL
+#   server.base_url    <- SEARXNG_BASE_URL (render-start.sh fills it in)
+use_default_settings: true
+
+general:
+  instance_name: "SearXNG"
+
+search:
+  # json lets AI tools and scripts use /search?q=...&format=json.
+  formats:
+    - html
+    - json
+
+server:
+  # Placeholder; SEARXNG_SECRET replaces it.
+  secret_key: "set-by-SEARXNG_SECRET"
+  # Rate-limits and bot-checks requests from the internet. Requests from other
+  # Render services over the private network skip it (see limiter.toml).
+  limiter: true
+  # Proxy result thumbnails through SearXNG, so search engines don't see
+  # visitors' IP addresses.
+  image_proxy: true

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+#
+# SearXNG on Render: https://github.com/searxng/searxng
+services:
+  # The search engine: web UI, JSON API and image proxy.
+  - type: web
+    name: searxng
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    region: virginia
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: "8080"
+      # Signs the image proxy's URLs and the limiter's tokens.
+      - key: SEARXNG_SECRET
+        generateValue: true
+      # The limiter keeps its rate-limit counters here.
+      - key: SEARXNG_VALKEY_URL
+        fromService:
+          type: keyvalue
+          name: searxng-valkey
+          property: connectionString
+
+  # Rate-limit counters only, so no persistence is needed.
+  - type: keyvalue
+    name: searxng-valkey
+    plan: starter
+    region: virginia
+    maxmemoryPolicy: volatile-ttl
+    # Reachable only from services in this workspace.
+    ipAllowList: []
