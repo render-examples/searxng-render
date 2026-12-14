@@ -3,16 +3,15 @@
 
 [botdetection]
 
-# Render's proxy replaces any X-Forwarded-For header a client sends, so the
-# first address in it is the visitor's real IP. Trusting every proxy makes
-# SearXNG use that first address.
+# render_proxy.py replaces X-Forwarded-For with the single address from
+# Render's True-Client-IP header, so trust whatever hop delivered it.
 trusted_proxies = ['0.0.0.0/0', '::/0']
 
 [botdetection.ip_lists]
 
 # Other services in your Render workspace reach SearXNG over the private
-# network from 10.x addresses, with no X-Forwarded-For header. Let them
-# through without bot checks, so AI tools (Open WebUI, LibreChat, MCP servers)
-# can call the JSON API. Requests from the internet always carry the visitor's
-# IP from Render's proxy, so they can't match this.
+# network from 10.x addresses. Let them through without bot checks, so AI tools
+# (Open WebUI, LibreChat, MCP servers) can call the JSON API. Requests from the
+# internet are identified by True-Client-IP, which visitors can't forge, so
+# they can't match this.
 pass_ip = ['10.0.0.0/8']
